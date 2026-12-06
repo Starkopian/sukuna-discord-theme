@@ -2,82 +2,26 @@
  * @name Sukuna — Neon Blood
  * @author Starkopian
  * @version 1.0.0
- * @description Ryomen Sukuna (Malevolent Shrine) theme with spiky cursed typography and neon blood-red glassmorphism, built on ClearVision V7.
- * @source https://github.com/ClearVision/ClearVision-v7
- * @website https://clearvision.github.io
+ * @description Standalone Ryomen Sukuna (Malevolent Shrine) theme with spiky cursed typography, neon blood glassmorphism, and animated cleave effects.
+ * @source https://github.com/Starkopian/sukuna-discord-theme
+ * @website https://github.com/Starkopian/sukuna-discord-theme
  */
 
 /* ============================================================
-   IMPORT CSS (ClearVision V7 Base + Spiky Google Fonts)
+   FONTS (Spiky Cursed Display + Sharp Body & Code)
    ============================================================ */
-@import url("https://clearvision.github.io/ClearVision-v7/main.css");
-@import url("https://clearvision.github.io/ClearVision-v7/betterdiscord.css");
 @import url("https://fonts.googleapis.com/css2?family=Metal+Mania&family=New+Rocker&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
 
 /* ============================================================
-   CLEARVISION V7 SETTINGS — SUKUNA NEON BLOOD EDITION
+   STARKOPIAN SETTINGS — SUKUNA NEON BLOOD EDITION
    ============================================================ */
 :root {
-  /* ACCENT COLORS */
-  --main-color: #ff0033; /* main neon blood accent */
-  --hover-color: #b80022; /* deep arterial blood hover */
-  --success-color: #2bd97b; /* positive accent color */
-  --danger-color: #ff1744; /* danger accent color */
+  /* ACCENT & BLOOD PALETTE */
+  --main-color: #ff0033;
+  --hover-color: #b80022;
+  --success-color: #2bd97b;
+  --danger-color: #ff1744;
 
-  /* STATUS COLORS */
-  --online-color: #00ff88; /* online status */
-  --idle-color: #ffaa00; /* idle status */
-  --dnd-color: #ff0033; /* dnd status (neon blood) */
-  --streaming-color: #a800ff; /* streaming status */
-  --offline-color: #5c474d; /* offline/invisible status */
-
-  /* APP BACKGROUND
-     Built-in Sukuna Malevolent Shrine & Cleave/Dismantle SVG artwork (zero broken links).
-     Want your own Sukuna wallpaper? Replace the url(...) below with any HTTPS .jpg/.png/.gif link! */
-  --background-shading-percent: 88%;
-  --background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='shrineGlow' cx='50%25' cy='46%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23ff0033' stop-opacity='0.48'/%3E%3Cstop offset='32%25' stop-color='%237a0016' stop-opacity='0.35'/%3E%3Cstop offset='70%25' stop-color='%23180207' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%23050103' stop-opacity='1'/%3E%3C/radialGradient%3E%3CradialGradient id='bloodMoon' cx='50%25' cy='42%25' r='22%25'%3E%3Cstop offset='0%25' stop-color='%23ff1a40' stop-opacity='0.95'/%3E%3Cstop offset='65%25' stop-color='%23b30020' stop-opacity='0.6'/%3E%3Cstop offset='100%25' stop-color='%2333000a' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='slash' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff0033' stop-opacity='0'/%3E%3Cstop offset='50%25' stop-color='%23ff2a55' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%23ff0033' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1920' height='1080' fill='%23050103'/%3E%3Crect width='1920' height='1080' fill='url(%23shrineGlow)'/%3E%3Ccircle cx='960' cy='440' r='240' fill='url(%23bloodMoon)'/%3E%3Ccircle cx='960' cy='440' r='175' fill='none' stroke='%23ff0033' stroke-width='2' stroke-opacity='0.45'/%3E%3C!-- Malevolent Shrine Torii Silhouette --%3E%3Cpath d='M520 330 Q960 365 1400 330 L1370 365 Q960 392 550 365 Z' fill='%23090204' stroke='%23ff0033' stroke-width='1.5' stroke-opacity='0.55'/%3E%3Crect x='610' y='410' width='700' height='24' rx='3' fill='%23090204' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.4'/%3E%3Crect x='695' y='355' width='48' height='620' fill='%23080103' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.35'/%3E%3Crect x='1177' y='355' width='48' height='620' fill='%23080103' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.35'/%3E%3C!-- Sukuna Cursed Marks --%3E%3Cg stroke='%23ff0033' stroke-width='5' stroke-linecap='round' fill='none' opacity='0.55'%3E%3Cpath d='M905 255 L930 280 M1015 255 L990 280'/%3E%3Cpath d='M880 300 Q960 325 1040 300'/%3E%3Cpath d='M780 510 L835 535 M1140 510 L1085 535'/%3E%3Cpath d='M790 560 L840 570 M1130 560 L1080 570'/%3E%3C/g%3E%3C!-- Cleave / Dismantle Neon Slashes --%3E%3Cg stroke='url(%23slash)' stroke-linecap='round'%3E%3Cline x1='140' y1='180' x2='680' y2='520' stroke-width='3'/%3E%3Cline x1='180' y1='230' x2='620' y2='505' stroke-width='1.2'/%3E%3Cline x1='1780' y1='150' x2='1210' y2='540' stroke-width='3.5'/%3E%3Cline x1='1730' y1='210' x2='1280' y2='520' stroke-width='1.4'/%3E%3Cline x1='260' y1='890' x2='880' y2='620' stroke-width='2.5'/%3E%3Cline x1='1640' y1='920' x2='1060' y2='650' stroke-width='2.8'/%3E%3C/g%3E%3C/svg%3E");
-  --background-position: center;
-  --background-size: cover;
-  --background-attachment: fixed;
-  --background-filter: contrast(1.08) saturate(1.25);
-
-  /* USER POPOUT BACKGROUND */
-  --user-popout-image: var(--background-image);
-  --user-popout-position: var(--background-position);
-  --user-popout-size: var(--background-size);
-  --user-popout-attachment: var(--background-attachment);
-  --user-popout-filter: var(--background-filter);
-
-  /* USER MODAL BACKGROUND */
-  --user-modal-image: var(--background-image);
-  --user-modal-position: var(--background-position);
-  --user-modal-size: var(--background-size);
-  --user-modal-attachment: var(--background-attachment);
-  --user-modal-filter: var(--background-filter);
-
-  /* HOME ICON — Sukuna Cursed Emblem (ClearVision fallback: url(https://clearvision.github.io/icons/discord.svg)) */
-  --home-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230d0205' stroke='%23ff0033' stroke-width='3'/%3E%3Cpath d='M16 24 L26 30 M48 24 L38 30 M18 38 L28 36 M46 38 L36 36 M32 14 L32 50 M22 18 Q32 26 42 18' stroke='%23ff0033' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
-  --home-size: cover;
-
-  /* FONTS — Spiky & Sharp Cursed Typography */
-  --main-font: "Chakra Petch", "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --spiky-font: "New Rocker", "Metal Mania", cursive, sans-serif;
-  --shrine-font: "Metal Mania", "New Rocker", cursive, sans-serif;
-  --code-font: "JetBrains Mono", Consolas, "gg mono", monospace;
-
-  /* CHANNEL COLORS */
-  --channel-normal: #d8bfc5;
-  --channel-muted: #70555d;
-  --channel-hover: #ffffff;
-  --channel-selected: #ffffff;
-  --channel-selected-bg: #ff0033;
-  --channel-unread: #ff2a55;
-  --channel-unread-hover: #ff5c7c;
-
-  /* ACCESSIBILITY */
-  --focus-color: var(--main-color);
-
-  /* NEON BLOOD GLOW TOKENS */
   --blood-neon: #ff0033;
   --blood-bright: #ff2a55;
   --blood-deep: #40000c;
@@ -85,59 +29,95 @@
   --blood-border-strong: rgba(255, 0, 51, 0.72);
   --blood-glow: 0 0 10px rgba(255, 0, 51, 0.65), 0 0 24px rgba(255, 0, 51, 0.3);
   --blood-text-glow: 0 0 8px rgba(255, 0, 51, 0.85), 0 0 18px rgba(180, 0, 30, 0.55);
+
+  /* STATUS COLORS */
+  --online-color: #00ff88;
+  --idle-color: #ffaa00;
+  --dnd-color: #ff0033;
+  --streaming-color: #a800ff;
+  --offline-color: #5c474d;
+
+  /* APP BACKGROUND
+     Built-in Sukuna Malevolent Shrine & Cleave/Dismantle SVG artwork.
+     Replace url(...) with any HTTPS .jpg/.png/.gif if you want a custom wallpaper. */
+  --background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='shrineGlow' cx='50%25' cy='46%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23ff0033' stop-opacity='0.48'/%3E%3Cstop offset='32%25' stop-color='%237a0016' stop-opacity='0.35'/%3E%3Cstop offset='70%25' stop-color='%23180207' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%23050103' stop-opacity='1'/%3E%3C/radialGradient%3E%3CradialGradient id='bloodMoon' cx='50%25' cy='42%25' r='22%25'%3E%3Cstop offset='0%25' stop-color='%23ff1a40' stop-opacity='0.95'/%3E%3Cstop offset='65%25' stop-color='%23b30020' stop-opacity='0.6'/%3E%3Cstop offset='100%25' stop-color='%2333000a' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='slash' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff0033' stop-opacity='0'/%3E%3Cstop offset='50%25' stop-color='%23ff2a55' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%23ff0033' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1920' height='1080' fill='%23050103'/%3E%3Crect width='1920' height='1080' fill='url(%23shrineGlow)'/%3E%3Ccircle cx='960' cy='440' r='240' fill='url(%23bloodMoon)'/%3E%3Ccircle cx='960' cy='440' r='175' fill='none' stroke='%23ff0033' stroke-width='2' stroke-opacity='0.45'/%3E%3Cpath d='M520 330 Q960 365 1400 330 L1370 365 Q960 392 550 365 Z' fill='%23090204' stroke='%23ff0033' stroke-width='1.5' stroke-opacity='0.55'/%3E%3Crect x='610' y='410' width='700' height='24' rx='3' fill='%23090204' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.4'/%3E%3Crect x='695' y='355' width='48' height='620' fill='%23080103' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.35'/%3E%3Crect x='1177' y='355' width='48' height='620' fill='%23080103' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.35'/%3E%3Cg stroke='%23ff0033' stroke-width='5' stroke-linecap='round' fill='none' opacity='0.55'%3E%3Cpath d='M905 255 L930 280 M1015 255 L990 280'/%3E%3Cpath d='M880 300 Q960 325 1040 300'/%3E%3Cpath d='M780 510 L835 535 M1140 510 L1085 535'/%3E%3Cpath d='M790 560 L840 570 M1130 560 L1080 570'/%3E%3C/g%3E%3Cg stroke='url(%23slash)' stroke-linecap='round'%3E%3Cline x1='140' y1='180' x2='680' y2='520' stroke-width='3'/%3E%3Cline x1='180' y1='230' x2='620' y2='505' stroke-width='1.2'/%3E%3Cline x1='1780' y1='150' x2='1210' y2='540' stroke-width='3.5'/%3E%3Cline x1='1730' y1='210' x2='1280' y2='520' stroke-width='1.4'/%3E%3Cline x1='260' y1='890' x2='880' y2='620' stroke-width='2.5'/%3E%3Cline x1='1640' y1='920' x2='1060' y2='650' stroke-width='2.8'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* HOME ICON — Sukuna Cursed Emblem */
+  --home-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230d0205' stroke='%23ff0033' stroke-width='3'/%3E%3Cpath d='M16 24 L26 30 M48 24 L38 30 M18 38 L28 36 M46 38 L36 36 M32 14 L32 50 M22 18 Q32 26 42 18' stroke='%23ff0033' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+
+  /* FONTS */
+  --main-font: "Chakra Petch", "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --spiky-font: "New Rocker", "Metal Mania", cursive, sans-serif;
+  --shrine-font: "Metal Mania", "New Rocker", cursive, sans-serif;
+  --code-font: "JetBrains Mono", Consolas, "gg mono", monospace;
+
+  --font-primary: var(--main-font);
+  --font-display: var(--shrine-font);
+  --font-code: var(--code-font);
+
+  /* GLASS SURFACES */
+  --glass-bg: rgba(8, 2, 4, 0.58);
+  --glass-sidebar: rgba(10, 2, 5, 0.68);
+  --glass-card: rgba(18, 4, 8, 0.56);
+  --glass-popout: rgba(10, 2, 4, 0.9);
+  --glass-input: rgba(255, 0, 51, 0.08);
 }
 
 /* ============================================================
-   THEME SPECIFIC SHADING (ClearVision V7 Structure)
+   DISCORD THEME TOKENS (Classic + Visual Refresh)
    ============================================================ */
-/* LIGHT THEME */
-:is(.theme-light, .theme-dark .theme-light) {
-  --background-shading: rgba(25, 5, 10, 0.55);
-  --card-shading: rgba(35, 8, 14, 0.45);
-  --popout-shading: rgba(20, 4, 8, 0.82);
-  --modal-shading: rgba(18, 3, 7, 0.78);
-  --input-shading: rgba(255, 0, 51, 0.08);
-  --normal-text: #f5e6ea;
-  --muted-text: #b38f98;
-}
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light) {
+  --background-primary: transparent;
+  --background-secondary: rgba(10, 2, 5, 0.62);
+  --background-secondary-alt: rgba(14, 3, 6, 0.72);
+  --background-tertiary: rgba(6, 1, 3, 0.76);
+  --background-floating: var(--glass-popout);
+  --background-accent: var(--blood-neon);
 
-/* ASH THEME */
-:is(.theme-dark, .theme-light .theme-dark) {
-  --background-shading: rgba(8, 2, 4, 0.52);
-  --card-shading: rgba(16, 4, 7, 0.42);
-  --popout-shading: rgba(12, 2, 5, 0.82);
-  --modal-shading: rgba(10, 2, 4, 0.75);
-  --input-shading: rgba(255, 0, 51, 0.08);
-  --normal-text: #f2e2e6;
-  --muted-text: #a8828c;
-}
+  --bg-base-primary: transparent;
+  --bg-base-secondary: rgba(10, 2, 5, 0.62);
+  --bg-base-tertiary: rgba(6, 1, 3, 0.76);
+  --bg-surface-overlay: var(--glass-popout);
+  --background-base-lower: rgba(8, 2, 4, 0.55);
+  --background-base-low: rgba(12, 3, 6, 0.64);
+  --background-base-lowest: rgba(6, 1, 3, 0.78);
 
-/* DARK THEME */
-:is(.theme-darker, .theme-light .theme-darker) {
-  --background-shading: rgba(5, 1, 3, 0.68);
-  --card-shading: rgba(14, 3, 6, 0.5);
-  --popout-shading: rgba(10, 2, 4, 0.86);
-  --modal-shading: rgba(8, 1, 3, 0.8);
-  --input-shading: rgba(255, 0, 51, 0.09);
-  --normal-text: #fff2f5;
-  --muted-text: #9e7a84;
-}
+  --brand-experiment: var(--blood-neon);
+  --brand-500: var(--blood-neon);
+  --brand-560: var(--hover-color);
+  --button-filled-brand-background: var(--blood-neon);
+  --button-filled-brand-background-hover: var(--hover-color);
 
-/* ONYX THEME */
-:is(.theme-midnight, .theme-light .theme-midnight) {
-  --background-shading: rgba(3, 0, 2, 0.82);
-  --card-shading: rgba(10, 2, 4, 0.6);
-  --popout-shading: rgba(6, 1, 3, 0.9);
-  --modal-shading: rgba(5, 1, 2, 0.85);
-  --input-shading: rgba(255, 0, 51, 0.1);
-  --normal-text: #f7e9ec;
-  --muted-text: #8f6b75;
+  --channeltextarea-background: var(--glass-input);
+  --background-modifier-hover: rgba(255, 0, 51, 0.12);
+  --background-modifier-active: rgba(255, 0, 51, 0.22);
+  --background-modifier-selected: rgba(255, 0, 51, 0.28);
+  --background-modifier-accent: var(--blood-border);
+
+  --text-normal: #f5e6ea;
+  --text-default: #f5e6ea;
+  --text-strong: #ffffff;
+  --text-muted: #b38f98;
+  --text-subtle: #c8a4ad;
+  --text-link: #ff4d6d;
+  --header-primary: #ffffff;
+  --header-secondary: #c8a4ad;
+
+  --channels-default: #d8bfc5;
+  --interactive-normal: #d8bfc5;
+  --interactive-hover: #ffffff;
+  --interactive-active: #ffffff;
+  --interactive-muted: #70555d;
+
+  --scrollbar-thin-thumb: var(--blood-neon);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: var(--blood-neon);
+  --scrollbar-auto-track: rgba(10, 2, 4, 0.4);
 }
 
 /* ============================================================
-   ADDITIONAL CSS — SUKUNA SPIKY FONTS, NEON BLOOD & ANIMATIONS
+   ANIMATIONS
    ============================================================ */
-
 @keyframes sukuna-pulse {
   0%, 100% {
     box-shadow: 0 0 8px rgba(255, 0, 51, 0.55), 0 0 18px rgba(255, 0, 51, 0.25);
@@ -172,10 +152,10 @@
 
 @keyframes shrine-breathe {
   0%, 100% {
-    filter: contrast(1.08) saturate(1.2) brightness(0.96);
+    filter: contrast(1.06) saturate(1.2) brightness(0.95);
   }
   50% {
-    filter: contrast(1.14) saturate(1.4) brightness(1.06);
+    filter: contrast(1.14) saturate(1.4) brightness(1.05);
   }
 }
 
@@ -201,59 +181,142 @@
   }
 }
 
-/* Malevolent Shrine breathing background */
-[class*="bg-"] {
+/* ============================================================
+   APP SHELL & MALEVOLENT SHRINE BACKGROUND
+   ============================================================ */
+html,
+body,
+#app-mount {
+  background-color: #050103 !important;
+  font-family: var(--main-font);
+}
+
+#app-mount {
+  background-image: var(--background-image) !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+[class*="bg_"] {
+  background: rgba(5, 1, 3, 0.52) !important;
   animation: shrine-breathe 7s ease-in-out infinite;
 }
 
-/* Neon blood text selection */
+[class*="app_"],
+[class*="layers_"],
+[class*="layer_"],
+[class*="container_"],
+[class*="base_"] {
+  background-color: transparent;
+}
+
+[class*="guilds_"] {
+  background: rgba(6, 1, 3, 0.78) !important;
+  border-right: 1px solid var(--blood-border);
+}
+
+[class*="sidebar_"] {
+  background: var(--glass-sidebar) !important;
+  border-right: 1px solid var(--blood-border);
+}
+
+[class*="chat_"],
+[class*="chatContent_"] {
+  background: var(--glass-bg) !important;
+}
+
+[class*="members_"],
+[class*="membersWrap_"] {
+  background: rgba(8, 2, 4, 0.62) !important;
+  border-left: 1px solid var(--blood-border);
+}
+
+[class*="panels_"] {
+  background: rgba(12, 2, 5, 0.82) !important;
+  border-top: 1px solid var(--blood-border);
+}
+
+/* ============================================================
+   TYPOGRAPHY & SPIKY FONTS
+   ============================================================ */
 ::selection {
   background: rgba(255, 0, 51, 0.45);
   color: #ffffff;
   text-shadow: 0 0 6px #ff0033;
 }
 
-/* Spiky Shrine Font for Major Titles, Server Names & Headings */
 h1,
 h2,
-[class*="header-"] [class*="name-"],
-[class*="title-"] h1,
-[class*="modal-"] [class*="title-"] {
+[class*="header_"] [class*="name_"],
+[class*="title_"] h1,
+[class*="modal_"] [class*="title_"] {
   font-family: var(--shrine-font) !important;
   letter-spacing: 0.05em;
   text-shadow: var(--blood-text-glow);
   animation: blood-aura-flicker 4s ease-in-out infinite;
 }
 
-/* Spiky Cursed Font for Channels, Categories, Usernames & Display Names */
-[class*="name-"] [class*="channelName-"],
-[class*="containerDefault-"] [class*="name-"],
-[class*="username-"],
+[class*="channelName_"],
+[class*="containerDefault_"] [class*="name_"],
+[class*="username_"],
 [class*="userTagUsername"],
-[class*="nickname-"],
-[class*="roleName-"],
-[class*="membersGroup-"] {
+[class*="nickname_"],
+[class*="roleName_"],
+[class*="membersGroup_"] {
   font-family: var(--spiky-font) !important;
   letter-spacing: 0.03em;
 }
 
-/* Glow on hovered/active usernames */
-[class*="username-"]:hover {
+[class*="username_"]:hover {
   text-shadow: var(--blood-text-glow);
 }
 
-/* Selected & Unread Channel Neon Blood Styling + Cleave Slash Sweep */
-[class*="link-"] {
+/* ============================================================
+   HOME ICON, SERVERS & CHANNELS
+   ============================================================ */
+[class*="tutorialContainer_"] [class*="childWrapper_"] {
+  background-image: var(--home-icon) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-color: #0d0205 !important;
+  border: 1px solid var(--blood-border-strong);
+  animation: sukuna-pulse 3s ease-in-out infinite;
+}
+
+[class*="tutorialContainer_"] [class*="childWrapper_"] svg {
+  display: none;
+}
+
+[class*="pill_"] [class*="item_"] {
+  background-color: var(--blood-neon) !important;
+  box-shadow: var(--blood-glow);
+  animation: sukuna-pulse 2.8s ease-in-out infinite;
+}
+
+[class*="listItem_"] [class*="listItemWrapper_"],
+[class*="listItem_"] [class*="blobContainer_"] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+[class*="listItem_"] [class*="listItemWrapper_"]:hover,
+[class*="listItem_"] [class*="blobContainer_"]:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 51, 0.75));
+}
+
+[class*="containerDefault_"] [class*="link_"] {
   position: relative;
   overflow: hidden;
   transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
 }
 
-[class*="link-"]:hover {
+[class*="containerDefault_"] [class*="link_"]:hover {
   transform: translateX(3px);
 }
 
-[class*="link-"]:hover::after {
+[class*="containerDefault_"] [class*="link_"]:hover::after {
   content: "";
   position: absolute;
   top: 0;
@@ -265,95 +328,85 @@ h2,
   animation: cleave-sweep 0.55s ease-out forwards;
 }
 
-[class*="modeSelected-"] [class*="link-"],
-[class*="modeSelected-"] [class*="link-"]:hover {
+[class*="modeSelected_"] [class*="link_"],
+[class*="modeSelected_"] [class*="link_"]:hover {
   background: linear-gradient(90deg, rgba(255, 0, 51, 0.38) 0%, rgba(120, 0, 22, 0.14) 100%) !important;
   border-left: 3px solid var(--blood-neon);
   box-shadow: inset 0 0 12px rgba(255, 0, 51, 0.28), var(--blood-glow);
 }
 
-[class*="modeUnreadImportant-"] [class*="name-"],
-[class*="modeUnread-"] [class*="name-"] {
+[class*="modeUnreadImportant_"] [class*="name_"],
+[class*="modeUnread_"] [class*="name_"] {
   color: var(--blood-bright) !important;
   text-shadow: 0 0 8px rgba(255, 0, 51, 0.7);
   animation: blood-aura-flicker 2.6s ease-in-out infinite;
 }
 
-/* Guild / Server Pill, Hover & Home Icon Neon Blood Glow */
-[class*="pill-"] [class*="item-"] {
-  background-color: var(--blood-neon) !important;
-  box-shadow: var(--blood-glow);
-  animation: sukuna-pulse 2.8s ease-in-out infinite;
-}
-
-[class*="listItem-"] [class*="wrapper-"] {
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
-}
-
-[class*="listItem-"] [class*="wrapper-"]:hover {
-  transform: scale(1.08);
-  filter: drop-shadow(0 0 8px rgba(255, 0, 51, 0.75));
-}
-
-[class*="tutorialContainer-"] [class*="wrapper-"] {
-  border: 1px solid var(--blood-border-strong);
-  border-radius: 50%;
-  animation: sukuna-pulse 3s ease-in-out infinite;
-}
-
-/* Chat Input Box & Message Hover */
-[class*="channelTextArea-"] [class*="scrollableContainer-"] {
+/* ============================================================
+   CHAT, INPUT, POPOUTS & SCROLLBARS
+   ============================================================ */
+[class*="channelTextArea_"] [class*="scrollableContainer_"] {
+  background: rgba(14, 3, 6, 0.75) !important;
   border: 1px solid var(--blood-border) !important;
   box-shadow: 0 0 12px rgba(255, 0, 51, 0.14);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-[class*="channelTextArea-"] [class*="scrollableContainer-"]:focus-within {
+[class*="channelTextArea_"] [class*="scrollableContainer_"]:focus-within {
   border-color: var(--blood-neon) !important;
   animation: sukuna-pulse 2.2s ease-in-out infinite;
 }
 
-[class*="messageListItem-"] {
+[class*="messageListItem_"] {
   animation: message-arise 0.22s ease-out;
 }
 
-[class*="message-"] {
-  transition: background 0.18s ease, border-left 0.18s ease;
+[class*="message_"] {
+  transition: background 0.18s ease;
 }
 
-[class*="message-"]:hover {
+[class*="message_"]:hover {
   background: linear-gradient(90deg, rgba(255, 0, 51, 0.1) 0%, transparent 100%) !important;
 }
 
-[class*="avatar-"]:hover {
+[class*="mentioned_"] {
+  background: rgba(255, 0, 51, 0.12) !important;
+}
+
+[class*="mentioned_"]::before {
+  background-color: var(--blood-neon) !important;
+  box-shadow: var(--blood-glow);
+}
+
+[class*="avatar_"]:hover {
   box-shadow: 0 0 12px rgba(255, 0, 51, 0.85);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
   transform: scale(1.05);
 }
 
-/* Popouts, Modals, Embeds & Codeblocks */
-[class*="userPopoutOuter-"],
-[class*="root-"][class*="modal-"],
-[class*="menu-"] {
+[class*="userPopoutOuter_"],
+[class*="root_"][class*="modal_"],
+[class*="menu_"] {
+  background: var(--glass-popout) !important;
   border: 1px solid var(--blood-border-strong) !important;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 0, 51, 0.25) !important;
   animation: popout-arise 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[class*="embedFull-"] {
-  border-left-color: var(--blood-neon) !important;
-  background: rgba(20, 3, 7, 0.65) !important;
+[class*="embedFull_"] {
+  border-left: 4px solid var(--blood-neon) !important;
+  background: var(--glass-card) !important;
   box-shadow: 0 0 12px rgba(255, 0, 51, 0.15);
 }
 
 code,
-[class*="codeBlock-"],
-[class*="markup-"] code {
+[class*="codeBlock_"],
+[class*="markup_"] code {
+  font-family: var(--code-font) !important;
   border: 1px solid var(--blood-border) !important;
   background: rgba(12, 2, 5, 0.85) !important;
 }
 
-/* Neon Blood Scrollbars */
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #ff0033 0%, #6e0014 100%) !important;
   border-radius: 4px !important;
@@ -364,7 +417,9 @@ code,
   background: rgba(10, 2, 4, 0.4) !important;
 }
 
-/* Respect Reduced Motion Accessibility Setting */
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
