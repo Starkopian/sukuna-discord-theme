@@ -56,9 +56,6 @@
      Replace url(...) with any HTTPS .jpg/.png/.gif if you want a custom wallpaper. */
   --background-image: url("https://raw.githubusercontent.com/Starkopian/sukuna-discord-theme/main/assets/sukuna-shrine-bg.svg");
 
-  /* HOME ICON — Sukuna Cursed Emblem */
-  --home-icon: url("https://raw.githubusercontent.com/Starkopian/sukuna-discord-theme/main/assets/sukuna-home-icon.png");
-
   /* USER-TUNABLE (fed by Vencord @var; safe fallbacks for other clients) */
   --spd: var(--anim-speed, 1);
 
@@ -294,16 +291,9 @@ h2,
    HOME ICON, SERVERS & CHANNELS
    ============================================================ */
 [class*="tutorialContainer_"] [class*="childWrapper_"] {
-  background-image: var(--home-icon) !important;
-  background-size: cover !important;
-  background-position: center !important;
   background-color: #0d0205 !important;
   border: 1px solid var(--blood-border-strong);
   animation: sukuna-pulse calc(3s / var(--spd, 1)) ease-in-out infinite;
-}
-
-[class*="tutorialContainer_"] [class*="childWrapper_"] svg {
-  display: none;
 }
 
 [class*="pill_"] [class*="item_"] {
