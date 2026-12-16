@@ -1,10 +1,23 @@
 /**
  * @name Sukuna — Neon Blood
  * @author Starkopian
- * @version 1.0.0
- * @description Standalone Ryomen Sukuna (Malevolent Shrine) theme with spiky cursed typography, neon blood glassmorphism, and animated cleave effects.
+ * @version 1.2.0
+ * @description Standalone Ryomen Sukuna (Malevolent Shrine) theme with spiky cursed typography, neon blood glassmorphism, animated cleave effects, platform-coloured neon links with icons, cursed-seal spoilers, embers, domain-expansion flash, mention glitch and tunable settings.
  * @source https://github.com/Starkopian/sukuna-discord-theme
  * @website https://github.com/Starkopian/sukuna-discord-theme
+ *
+ * @var range link-glow "Link glow" [55, 0, 100, 1, "%"]
+ * @var range link-dim "Plain-URL link brightness (lower = dimmer)" [55, 15, 100, 1, "%"]
+ * @var range role-glow "Role colour glow" [70, 0, 100, 1, "%"]
+ * @var range anim-speed "Animation speed (x)" [1, 0.25, 3, 0.05]
+ * @var range bg-dim "Background dimming" [52, 0, 95, 1]
+ * @var checkbox fx-embers "Embers and blood mist" 1
+ * @var checkbox fx-domain "Domain-expansion flash on server-list hover" 1
+ * @var checkbox fx-sigils "Finger-sigil dividers" 1
+ * @var checkbox fx-mention "Mention glitch + screen-edge vignette" 1
+ * @var checkbox fx-breathe "Shrine breathing (GPU-heavy, turn off if laggy)" 1
+ * @var checkbox compact-mode "Compact mode (no message / cleave animations)" 0
+ * @var checkbox code-light "Light, high-contrast code blocks" 0
  */
 
 /* ============================================================
@@ -34,16 +47,20 @@
   --online-color: #00ff88;
   --idle-color: #ffaa00;
   --dnd-color: #ff0033;
-  --streaming-color: #a800ff;
+  --twitch: #b44dff;                 /* shared by Twitch links + streaming status */
+  --streaming-color: var(--twitch, #b44dff);
   --offline-color: #5c474d;
 
   /* APP BACKGROUND
-     Built-in Sukuna Malevolent Shrine & Cleave/Dismantle SVG artwork.
+     Hosted on the GitHub repo (assets/sukuna-shrine-bg.svg) to keep this file small.
      Replace url(...) with any HTTPS .jpg/.png/.gif if you want a custom wallpaper. */
-  --background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='shrineGlow' cx='50%25' cy='46%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23ff0033' stop-opacity='0.48'/%3E%3Cstop offset='32%25' stop-color='%237a0016' stop-opacity='0.35'/%3E%3Cstop offset='70%25' stop-color='%23180207' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%23050103' stop-opacity='1'/%3E%3C/radialGradient%3E%3CradialGradient id='bloodMoon' cx='50%25' cy='42%25' r='22%25'%3E%3Cstop offset='0%25' stop-color='%23ff1a40' stop-opacity='0.95'/%3E%3Cstop offset='65%25' stop-color='%23b30020' stop-opacity='0.6'/%3E%3Cstop offset='100%25' stop-color='%2333000a' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='slash' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff0033' stop-opacity='0'/%3E%3Cstop offset='50%25' stop-color='%23ff2a55' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%23ff0033' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1920' height='1080' fill='%23050103'/%3E%3Crect width='1920' height='1080' fill='url(%23shrineGlow)'/%3E%3Ccircle cx='960' cy='440' r='240' fill='url(%23bloodMoon)'/%3E%3Ccircle cx='960' cy='440' r='175' fill='none' stroke='%23ff0033' stroke-width='2' stroke-opacity='0.45'/%3E%3Cpath d='M520 330 Q960 365 1400 330 L1370 365 Q960 392 550 365 Z' fill='%23090204' stroke='%23ff0033' stroke-width='1.5' stroke-opacity='0.55'/%3E%3Crect x='610' y='410' width='700' height='24' rx='3' fill='%23090204' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.4'/%3E%3Crect x='695' y='355' width='48' height='620' fill='%23080103' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.35'/%3E%3Crect x='1177' y='355' width='48' height='620' fill='%23080103' stroke='%23ff0033' stroke-width='1' stroke-opacity='0.35'/%3E%3Cg stroke='%23ff0033' stroke-width='5' stroke-linecap='round' fill='none' opacity='0.55'%3E%3Cpath d='M905 255 L930 280 M1015 255 L990 280'/%3E%3Cpath d='M880 300 Q960 325 1040 300'/%3E%3Cpath d='M780 510 L835 535 M1140 510 L1085 535'/%3E%3Cpath d='M790 560 L840 570 M1130 560 L1080 570'/%3E%3C/g%3E%3Cg stroke='url(%23slash)' stroke-linecap='round'%3E%3Cline x1='140' y1='180' x2='680' y2='520' stroke-width='3'/%3E%3Cline x1='180' y1='230' x2='620' y2='505' stroke-width='1.2'/%3E%3Cline x1='1780' y1='150' x2='1210' y2='540' stroke-width='3.5'/%3E%3Cline x1='1730' y1='210' x2='1280' y2='520' stroke-width='1.4'/%3E%3Cline x1='260' y1='890' x2='880' y2='620' stroke-width='2.5'/%3E%3Cline x1='1640' y1='920' x2='1060' y2='650' stroke-width='2.8'/%3E%3C/g%3E%3C/svg%3E");
+  --background-image: url("https://raw.githubusercontent.com/Starkopian/sukuna-discord-theme/main/assets/sukuna-shrine-bg.svg");
 
   /* HOME ICON — Sukuna Cursed Emblem */
-  --home-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230d0205' stroke='%23ff0033' stroke-width='3'/%3E%3Cpath d='M16 24 L26 30 M48 24 L38 30 M18 38 L28 36 M46 38 L36 36 M32 14 L32 50 M22 18 Q32 26 42 18' stroke='%23ff0033' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  --home-icon: url("https://raw.githubusercontent.com/Starkopian/sukuna-discord-theme/main/assets/sukuna-home-icon.png");
+
+  /* USER-TUNABLE (fed by Vencord @var; safe fallbacks for other clients) */
+  --spd: var(--anim-speed, 1);
 
   /* FONTS */
   --main-font: "Chakra Petch", "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -200,8 +217,8 @@ body,
 }
 
 [class*="bg_"] {
-  background: rgba(5, 1, 3, 0.52) !important;
-  animation: shrine-breathe 7s ease-in-out infinite;
+  background: rgb(5 1 3 / calc(var(--bg-dim, 52) * 1%)) !important;
+  animation: shrine-breathe calc(7s / var(--spd, 1)) ease-in-out infinite;
 }
 
 [class*="app_"],
@@ -255,7 +272,7 @@ h2,
   font-family: var(--shrine-font) !important;
   letter-spacing: 0.05em;
   text-shadow: var(--blood-text-glow);
-  animation: blood-aura-flicker 4s ease-in-out infinite;
+  animation: blood-aura-flicker calc(4s / var(--spd, 1)) ease-in-out infinite;
 }
 
 [class*="channelName_"],
@@ -282,7 +299,7 @@ h2,
   background-position: center !important;
   background-color: #0d0205 !important;
   border: 1px solid var(--blood-border-strong);
-  animation: sukuna-pulse 3s ease-in-out infinite;
+  animation: sukuna-pulse calc(3s / var(--spd, 1)) ease-in-out infinite;
 }
 
 [class*="tutorialContainer_"] [class*="childWrapper_"] svg {
@@ -292,7 +309,7 @@ h2,
 [class*="pill_"] [class*="item_"] {
   background-color: var(--blood-neon) !important;
   box-shadow: var(--blood-glow);
-  animation: sukuna-pulse 2.8s ease-in-out infinite;
+  animation: sukuna-pulse calc(2.8s / var(--spd, 1)) ease-in-out infinite;
 }
 
 [class*="listItem_"] [class*="listItemWrapper_"],
@@ -325,7 +342,7 @@ h2,
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 0, 51, 0.35), transparent);
   pointer-events: none;
-  animation: cleave-sweep 0.55s ease-out forwards;
+  animation: cleave-sweep calc(0.55s / var(--spd, 1)) ease-out forwards;
 }
 
 [class*="modeSelected_"] [class*="link_"],
@@ -339,7 +356,7 @@ h2,
 [class*="modeUnread_"] [class*="name_"] {
   color: var(--blood-bright) !important;
   text-shadow: 0 0 8px rgba(255, 0, 51, 0.7);
-  animation: blood-aura-flicker 2.6s ease-in-out infinite;
+  animation: blood-aura-flicker calc(2.6s / var(--spd, 1)) ease-in-out infinite;
 }
 
 /* ============================================================
@@ -354,11 +371,11 @@ h2,
 
 [class*="channelTextArea_"] [class*="scrollableContainer_"]:focus-within {
   border-color: var(--blood-neon) !important;
-  animation: sukuna-pulse 2.2s ease-in-out infinite;
+  animation: sukuna-pulse calc(2.2s / var(--spd, 1)) ease-in-out infinite;
 }
 
 [class*="messageListItem_"] {
-  animation: message-arise 0.22s ease-out;
+  animation: message-arise calc(0.22s / var(--spd, 1)) ease-out;
 }
 
 [class*="message_"] {
@@ -390,7 +407,7 @@ h2,
   background: var(--glass-popout) !important;
   border: 1px solid var(--blood-border-strong) !important;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 0, 51, 0.25) !important;
-  animation: popout-arise 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: popout-arise calc(0.18s / var(--spd, 1)) cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [class*="embedFull_"] {
@@ -425,5 +442,736 @@ code,
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   NEON PLATFORM LINKS  (v1.1)
+   Every link is tinted to its platform: --ln = main neon colour,
+   --ln2 = optional second tone (TikTok-style chromatic split).
+   Embeds from the same platform get a matching border + glow.
+   Unknown sites fall back to --text-link (#ff4d6d).
+   Tweak 'Link glow' in the theme settings (0%-100%).
+   ============================================================ */
+
+/* --- Platform palette ------------------------------------- */
+/* YouTube */
+a[href*="//youtube.com" i], a[href*=".youtube.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//youtube.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".youtube.com" i]),
+a[href*="//youtu.be" i], a[href*=".youtu.be" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//youtu.be" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".youtu.be" i]) {
+  --ln: #ff0033;
+}
+
+/* Twitch */
+a[href*="//twitch.tv" i], a[href*=".twitch.tv" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//twitch.tv" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".twitch.tv" i]) {
+  --ln: var(--twitch, #b44dff);
+}
+
+/* Kick */
+a[href*="//kick.com" i], a[href*=".kick.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//kick.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".kick.com" i]) {
+  --ln: #7dff00;
+}
+
+/* X / Twitter */
+a[href*="//x.com" i], a[href*=".x.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//x.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".x.com" i]),
+a[href*="//twitter.com" i], a[href*=".twitter.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//twitter.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".twitter.com" i]),
+a[href*="//fxtwitter.com" i], a[href*=".fxtwitter.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//fxtwitter.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".fxtwitter.com" i]),
+a[href*="//vxtwitter.com" i], a[href*=".vxtwitter.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//vxtwitter.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".vxtwitter.com" i]),
+a[href*="//fixupx.com" i], a[href*=".fixupx.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//fixupx.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".fixupx.com" i]) {
+  --ln: #00d9ff;
+}
+
+/* TikTok */
+a[href*="//tiktok.com" i], a[href*=".tiktok.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//tiktok.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".tiktok.com" i]) {
+  --ln: #00f2ea;
+  --ln2: #ff0050;
+}
+
+/* Instagram */
+a[href*="//instagram.com" i], a[href*=".instagram.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//instagram.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".instagram.com" i]),
+a[href*="//instagr.am" i], a[href*=".instagr.am" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//instagr.am" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".instagr.am" i]) {
+  --ln: #ff2d95;
+}
+
+/* Facebook */
+a[href*="//facebook.com" i], a[href*=".facebook.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//facebook.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".facebook.com" i]),
+a[href*="//fb.com" i], a[href*=".fb.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//fb.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".fb.com" i]),
+a[href*="//fb.me" i], a[href*=".fb.me" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//fb.me" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".fb.me" i]) {
+  --ln: #2f8bff;
+}
+
+/* Reddit */
+a[href*="//reddit.com" i], a[href*=".reddit.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//reddit.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".reddit.com" i]),
+a[href*="//redd.it" i], a[href*=".redd.it" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//redd.it" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".redd.it" i]) {
+  --ln: #ff5a1f;
+}
+
+/* Discord */
+a[href*="//discord.gg" i], a[href*=".discord.gg" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//discord.gg" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".discord.gg" i]),
+a[href*="//discord.com" i], a[href*=".discord.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//discord.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".discord.com" i]),
+a[href*="//discordapp.com" i], a[href*=".discordapp.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//discordapp.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".discordapp.com" i]),
+a[href*="//discord.new" i], a[href*=".discord.new" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//discord.new" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".discord.new" i]) {
+  --ln: #7b8cff;
+}
+
+/* GitHub */
+a[href*="//github.com" i], a[href*=".github.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//github.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".github.com" i]),
+a[href*="//git.io" i], a[href*=".git.io" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//git.io" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".git.io" i]) {
+  --ln: #f0f6fc;
+}
+
+/* GitLab */
+a[href*="//gitlab.com" i], a[href*=".gitlab.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//gitlab.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".gitlab.com" i]) {
+  --ln: #ff7a33;
+}
+
+/* Spotify */
+a[href*="//spotify.com" i], a[href*=".spotify.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//spotify.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".spotify.com" i]),
+a[href*="//spotify.link" i], a[href*=".spotify.link" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//spotify.link" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".spotify.link" i]) {
+  --ln: #00ff7f;
+}
+
+/* SoundCloud */
+a[href*="//soundcloud.com" i], a[href*=".soundcloud.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//soundcloud.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".soundcloud.com" i]) {
+  --ln: #ffa000;
+}
+
+/* Steam */
+a[href*="//steampowered.com" i], a[href*=".steampowered.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//steampowered.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".steampowered.com" i]),
+a[href*="//steamcommunity.com" i], a[href*=".steamcommunity.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//steamcommunity.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".steamcommunity.com" i]),
+a[href*="//s.team" i], a[href*=".s.team" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//s.team" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".s.team" i]) {
+  --ln: #5ab0ff;
+}
+
+/* Telegram */
+a[href*="//t.me" i], a[href*=".t.me" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//t.me" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".t.me" i]),
+a[href*="//telegram.org" i], a[href*=".telegram.org" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//telegram.org" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".telegram.org" i]) {
+  --ln: #38c8ff;
+}
+
+/* WhatsApp */
+a[href*="//wa.me" i], a[href*=".wa.me" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//wa.me" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".wa.me" i]),
+a[href*="//whatsapp.com" i], a[href*=".whatsapp.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//whatsapp.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".whatsapp.com" i]) {
+  --ln: #3dff8a;
+}
+
+/* LinkedIn */
+a[href*="//linkedin.com" i], a[href*=".linkedin.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//linkedin.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".linkedin.com" i]) {
+  --ln: #3d9bff;
+}
+
+/* Google Docs */
+a[href*="//docs.google.com" i], a[href*=".docs.google.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//docs.google.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".docs.google.com" i]),
+a[href*="//drive.google.com" i], a[href*=".drive.google.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//drive.google.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".drive.google.com" i]),
+a[href*="//sheets.google.com" i], a[href*=".sheets.google.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//sheets.google.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".sheets.google.com" i]) {
+  --ln: #ffd400;
+}
+
+/* Imgur */
+a[href*="//imgur.com" i], a[href*=".imgur.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//imgur.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".imgur.com" i]) {
+  --ln: #2bff9a;
+}
+
+/* Giphy / Tenor */
+a[href*="//giphy.com" i], a[href*=".giphy.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//giphy.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".giphy.com" i]),
+a[href*="//tenor.com" i], a[href*=".tenor.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//tenor.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".tenor.com" i]) {
+  --ln: #ff5cff;
+}
+
+/* Patreon / Ko-fi */
+a[href*="//patreon.com" i], a[href*=".patreon.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//patreon.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".patreon.com" i]),
+a[href*="//ko-fi.com" i], a[href*=".ko-fi.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//ko-fi.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".ko-fi.com" i]) {
+  --ln: #ff6f61;
+}
+
+/* PayPal */
+a[href*="//paypal.com" i], a[href*=".paypal.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//paypal.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".paypal.com" i]),
+a[href*="//paypal.me" i], a[href*=".paypal.me" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//paypal.me" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".paypal.me" i]) {
+  --ln: #52a8ff;
+}
+
+/* Amazon */
+a[href*="//amazon." i], a[href*=".amazon." i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//amazon." i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".amazon." i]),
+a[href*="//amzn.to" i], a[href*=".amzn.to" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//amzn.to" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".amzn.to" i]) {
+  --ln: #ffa31a;
+}
+
+/* Stack Overflow */
+a[href*="//stackoverflow.com" i], a[href*=".stackoverflow.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//stackoverflow.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".stackoverflow.com" i]),
+a[href*="//stackexchange.com" i], a[href*=".stackexchange.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//stackexchange.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".stackexchange.com" i]) {
+  --ln: #ff9c1a;
+}
+
+/* FiveM / Cfx */
+a[href*="//fivem.net" i], a[href*=".fivem.net" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//fivem.net" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".fivem.net" i]),
+a[href*="//cfx.re" i], a[href*=".cfx.re" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//cfx.re" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".cfx.re" i]) {
+  --ln: #ff6a00;
+}
+
+/* Crunchyroll */
+a[href*="//crunchyroll.com" i], a[href*=".crunchyroll.com" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//crunchyroll.com" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".crunchyroll.com" i]) {
+  --ln: #ff7b00;
+}
+
+/* AniList */
+a[href*="//anilist.co" i], a[href*=".anilist.co" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//anilist.co" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".anilist.co" i]) {
+  --ln: #3ddcff;
+}
+
+/* Wikipedia */
+a[href*="//wikipedia.org" i], a[href*=".wikipedia.org" i], [class*="embedFull_"]:has([class*="embedTitle_"] a[href*="//wikipedia.org" i]), [class*="embedFull_"]:has([class*="embedTitle_"] a[href*=".wikipedia.org" i]) {
+  --ln: #e8e8ff;
+}
+
+/* --- Shared neon link look -------------------------------- */
+:is([class*="markup_"], [class*="messageContent_"], [class*="embedFull_"], [class*="embedDescription_"]) a {
+  --ln-c: var(--ln, var(--text-link));
+  color: var(--ln-c) !important;
+  text-decoration: none !important;
+  font-weight: 500;
+  text-shadow:
+    0 0 7px color-mix(in srgb, var(--ln-c) var(--link-glow, 55%), transparent),
+    1px 0 0 var(--ln2, transparent);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              text-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+
+/* Plain-text URLs (no title attribute; masked [text](url) links carry one):
+   dimmed toward muted text, full neon only on hover -> no "rainbow wall". */
+:is([class*="markup_"], [class*="messageContent_"]) a:not([title]) {
+  color: color-mix(in srgb, var(--ln-c) var(--link-dim, 55%), var(--text-muted)) !important;
+  text-shadow: 0 0 5px color-mix(in srgb, var(--ln-c) calc(var(--link-glow, 55%) * 0.3), transparent);
+}
+
+:is([class*="markup_"], [class*="messageContent_"], [class*="embedFull_"], [class*="embedDescription_"]) a:hover {
+  color: var(--ln-c) !important;
+  background-size: 100% 1.5px;
+  filter: brightness(1.25) saturate(1.15);
+  text-shadow:
+    0 0 10px var(--ln-c),
+    0 0 22px color-mix(in srgb, var(--ln-c) 60%, transparent),
+    2px 0 0 var(--ln2, transparent);
+}
+
+/* Platform-coloured embeds: border + soft aura */
+[class*="embedFull_"] {
+  border-left-color: var(--ln, var(--blood-neon)) !important;
+  box-shadow:
+    inset 3px 0 14px -8px var(--ln, var(--blood-neon)),
+    0 0 14px color-mix(in srgb, var(--ln, var(--blood-neon)) 18%, transparent) !important;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+[class*="embedFull_"]:hover {
+  box-shadow:
+    inset 3px 0 18px -6px var(--ln, var(--blood-neon)),
+    0 0 22px color-mix(in srgb, var(--ln, var(--blood-neon)) 32%, transparent) !important;
+}
+
+/* Embed titles pick up the platform colour too */
+[class*="embedTitle_"] a {
+  font-family: var(--spiky-font) !important;
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   v1.2 — SHARED TOKENS
+   Toggles use @container style() queries on the @var checkboxes
+   (Chromium 111+, i.e. every current Discord build). In clients
+   without @var support, set e.g.  :root { --compact-mode: 1; }
+   ============================================================ */
+:root {
+  --sigil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 16'%3E%3Cpath d='M1.0 16L1.6 13.0Q5.0 8.0 8.4 13.0L9.0 16ZM10.5 16L11.1 9.0Q14.5 4.0 17.9 9.0L18.5 16ZM20.0 16L20.6 7.0Q24.0 2.0 27.4 7.0L28.0 16ZM29.5 16L30.1 9.0Q33.5 4.0 36.9 9.0L37.5 16ZM39.0 16L39.6 12.0Q43.0 7.0 46.4 12.0L47.0 16ZM54.5 16L55.1 13.0Q58.5 8.0 61.9 13.0L62.5 16ZM64.0 16L64.6 9.0Q68.0 4.0 71.4 9.0L72.0 16ZM73.5 16L74.1 7.0Q77.5 2.0 80.9 7.0L81.5 16ZM83.0 16L83.6 9.0Q87.0 4.0 90.4 9.0L91.0 16ZM92.5 16L93.1 12.0Q96.5 7.0 99.9 12.0L100.5 16ZM108.0 16L108.6 13.0Q112.0 8.0 115.4 13.0L116.0 16ZM117.5 16L118.1 9.0Q121.5 4.0 124.9 9.0L125.5 16ZM127.0 16L127.6 7.0Q131.0 2.0 134.4 7.0L135.0 16ZM136.5 16L137.1 9.0Q140.5 4.0 143.9 9.0L144.5 16ZM146.0 16L146.6 12.0Q150.0 7.0 153.4 12.0L154.0 16ZM161.5 16L162.1 13.0Q165.5 8.0 168.9 13.0L169.5 16ZM171.0 16L171.6 9.0Q175.0 4.0 178.4 9.0L179.0 16ZM180.5 16L181.1 7.0Q184.5 2.0 187.9 7.0L188.5 16ZM190.0 16L190.6 9.0Q194.0 4.0 197.4 9.0L198.0 16ZM199.5 16L200.1 12.0Q203.5 7.0 206.9 12.0L207.5 16Z'/%3E%3C/svg%3E");
+  --ico-youtube: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z'/%3E%3C/svg%3E");
+  --ico-twitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.43l-3 3v-3H6.857V1.714h13.714Z'/%3E%3C/svg%3E");
+  --ico-github: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   LINKS — PLATFORM ICONS (mask-image, tinted by --ln)
+   ============================================================ */
+:is([class*="markup_"], [class*="messageContent_"], [class*="embedTitle_"], [class*="embedDescription_"]) a::before {
+  content: "";
+  display: var(--ln-ico-display, none);
+  width: 0.92em;
+  height: 0.92em;
+  margin-right: 0.32em;
+  vertical-align: -0.14em;
+  background-color: var(--ln, var(--text-link));
+  -webkit-mask: var(--ln-icon) center / contain no-repeat;
+  mask: var(--ln-icon) center / contain no-repeat;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ln, var(--text-link)) var(--link-glow, 55%), transparent));
+}
+
+:is([class*="markup_"], [class*="messageContent_"], [class*="embedTitle_"], [class*="embedDescription_"])
+  a:is([href*="//youtube.com" i], [href*=".youtube.com" i], [href*="//youtu.be" i]) {
+  --ln-icon: var(--ico-youtube);
+  --ln-ico-display: inline-block;
+}
+
+:is([class*="markup_"], [class*="messageContent_"], [class*="embedTitle_"], [class*="embedDescription_"])
+  a:is([href*="//twitch.tv" i], [href*=".twitch.tv" i]) {
+  --ln-icon: var(--ico-twitch);
+  --ln-ico-display: inline-block;
+}
+
+:is([class*="markup_"], [class*="messageContent_"], [class*="embedTitle_"], [class*="embedDescription_"])
+  a:is([href*="//github.com" i], [href*=".github.com" i], [href*="//git.io" i]) {
+  --ln-icon: var(--ico-github);
+  --ln-ico-display: inline-block;
+}
+
+/* ============================================================
+   SPOILERS — CURSED SEAL (cleaves open on click)
+   Discord drops the "hidden_" class when a spoiler is revealed,
+   so the reveal animation plays on the un-hidden state.
+   ============================================================ */
+@keyframes seal-cleave {
+  0% {
+    clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+    filter: brightness(2.4) drop-shadow(0 0 6px #ff0033);
+  }
+  55% {
+    clip-path: polygon(32% 0, 68% 0, 68% 100%, 32% 100%);
+    filter: brightness(1.6) drop-shadow(0 0 4px #ff0033);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    filter: none;
+  }
+}
+
+:is([class*="spoilerContent_"], [class*="spoilerText_"])[class*="hidden_"] {
+  position: relative;
+  cursor: pointer;
+  border-radius: 3px;
+  border: 1px solid var(--blood-border-strong);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--blood-neon) calc(50% - 1px), var(--blood-neon) calc(50% + 1px), transparent calc(50% + 1px)),
+    repeating-linear-gradient(135deg, rgba(255, 0, 51, 0.2) 0 2px, transparent 2px 7px),
+    #12030a !important;
+  box-shadow: inset 0 0 8px rgba(255, 0, 51, 0.5), 0 0 8px rgba(255, 0, 51, 0.3);
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+:is([class*="spoilerContent_"], [class*="spoilerText_"])[class*="hidden_"]::after {
+  content: "呪";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.8em;
+  color: var(--blood-bright);
+  text-shadow: var(--blood-text-glow);
+  pointer-events: none;
+}
+
+:is([class*="spoilerContent_"], [class*="spoilerText_"])[class*="hidden_"]:hover {
+  box-shadow: inset 0 0 14px rgba(255, 0, 51, 0.9), 0 0 16px rgba(255, 0, 51, 0.65);
+  filter: brightness(1.15);
+}
+
+:is([class*="spoilerContent_"], [class*="spoilerText_"]):not([class*="hidden_"]) {
+  background: rgba(255, 0, 51, 0.1);
+  border-radius: 3px;
+  animation: seal-cleave calc(0.45s / var(--spd, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[class*="spoilerWarning_"] {
+  background: #12030a !important;
+  border: 1px solid var(--blood-border-strong);
+  color: var(--blood-bright) !important;
+  font-family: var(--spiky-font);
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 0 12px rgba(255, 0, 51, 0.4);
+}
+
+/* ============================================================
+   SUKUNA ATMOSPHERE — EMBERS + BLOOD MIST (pure CSS, transform-only)
+   Tiles are sized in vh divisors so the 200vh layer loops seamlessly.
+   ============================================================ */
+@keyframes ember-rise {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -100vh, 0); }
+}
+
+@keyframes mist-drift {
+  from { transform: translate3d(-3%, 2%, 0) scale(1); }
+  to   { transform: translate3d(3%, -4%, 0) scale(1.08); }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 200vh;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 90, 60, 0.95) 0 1.3px, transparent 2.6px),
+    radial-gradient(circle at 71% 64%, rgba(255, 0, 51, 0.85) 0 1.1px, transparent 2.4px),
+    radial-gradient(circle at 34% 58%, rgba(255, 170, 130, 0.75) 0 0.8px, transparent 1.8px),
+    radial-gradient(circle at 82% 18%, rgba(255, 30, 70, 0.7) 0 1.8px, transparent 3.4px),
+    radial-gradient(circle at 52% 80%, rgba(255, 110, 80, 0.8) 0 1px, transparent 2.2px),
+    radial-gradient(circle at 9% 76%, rgba(255, 0, 51, 0.7) 0 1.4px, transparent 2.8px);
+  background-size:
+    310px 50vh,
+    430px 25vh,
+    190px calc(100vh / 3),
+    570px 20vh,
+    260px 25vh,
+    380px 50vh;
+  animation: ember-rise calc(70s / var(--spd, 1)) linear infinite;
+  will-change: transform;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20% -10%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+  background:
+    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(255, 0, 51, 0.16), transparent 70%),
+    radial-gradient(ellipse 35% 28% at 75% 65%, rgba(140, 0, 25, 0.2), transparent 70%),
+    radial-gradient(ellipse 45% 25% at 50% 95%, rgba(255, 20, 60, 0.14), transparent 70%);
+  animation: mist-drift calc(45s / var(--spd, 1)) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@container style(--fx-embers: 0) {
+  body::before,
+  body::after {
+    display: none;
+  }
+}
+
+/* ============================================================
+   DOMAIN EXPANSION — Malevolent Shrine flash on server-list hover
+   0.35s delay filters out accidental mouse sweeps.
+   ============================================================ */
+@keyframes domain-expansion {
+  0% {
+    opacity: 0;
+    clip-path: circle(0 at 36px 50%);
+  }
+  12% {
+    opacity: 1;
+    clip-path: circle(28% at 36px 50%);
+  }
+  45% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    clip-path: circle(150% at 36px 50%);
+  }
+}
+
+#app-mount::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-conic-gradient(from 0deg at 36px 50%, rgba(255, 0, 51, 0.38) 0deg 1.2deg, transparent 1.2deg 9deg),
+    radial-gradient(circle at 36px 50%, rgba(255, 255, 255, 0.85) 0, rgba(255, 40, 80, 0.55) 8%, rgba(120, 0, 20, 0.35) 34%, transparent 70%);
+  clip-path: circle(0 at 36px 50%);
+}
+
+#app-mount:has([class*="guilds_"]:hover)::before {
+  animation: domain-expansion calc(1.1s / var(--spd, 1)) cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+@container style(--fx-domain: 0) {
+  #app-mount::before {
+    display: none;
+  }
+}
+
+/* ============================================================
+   FINGER-SIGIL DIVIDERS (20 fingers: 4 hands x 5)
+   ============================================================ */
+[class*="groupStart_"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(210px, 36%);
+  height: 9px;
+  transform: translateX(-50%);
+  background: var(--blood-neon);
+  -webkit-mask: var(--sigil) center / contain no-repeat;
+  mask: var(--sigil) center / contain no-repeat;
+  opacity: 0.28;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+[class*="groupStart_"]:hover::after {
+  opacity: 0.55;
+}
+
+[class*="divider_"][class*="hasContent_"] {
+  border-color: var(--blood-border) !important;
+}
+
+[class*="divider_"][class*="hasContent_"] > span {
+  font-family: var(--spiky-font);
+  letter-spacing: 0.06em;
+  color: var(--blood-bright);
+  text-shadow: 0 0 8px rgba(255, 0, 51, 0.6);
+}
+
+[class*="divider_"][class*="hasContent_"] > span::before,
+[class*="divider_"][class*="hasContent_"] > span::after {
+  content: "";
+  display: inline-block;
+  width: 58px;
+  height: 10px;
+  vertical-align: middle;
+  background: var(--blood-neon);
+  -webkit-mask: var(--sigil) center / contain no-repeat;
+  mask: var(--sigil) center / contain no-repeat;
+  opacity: 0.8;
+}
+
+[class*="divider_"][class*="hasContent_"] > span::before { margin-right: 10px; }
+[class*="divider_"][class*="hasContent_"] > span::after  { margin-left: 10px; transform: scaleX(-1); }
+
+@container style(--fx-sigils: 0) {
+  [class*="groupStart_"]::after,
+  [class*="divider_"][class*="hasContent_"] > span::before,
+  [class*="divider_"][class*="hasContent_"] > span::after {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MENTIONS — username glitch + red screen-edge vignette pulse
+   The vignette fires 3 pulses whenever a message that mentions
+   you is rendered in the channel.
+   ============================================================ */
+@keyframes mention-glitch {
+  0%, 86%, 100% { transform: none; clip-path: none; }
+  88% { transform: translate(-2px, 0) skewX(-8deg); text-shadow: 2px 0 #00f2ea, -2px 0 #ff0050; }
+  90% { transform: translate(2px, -1px); clip-path: inset(0 0 55% 0); text-shadow: -2px 0 #00f2ea, 2px 0 #ff0050; }
+  92% { transform: translate(-1px, 1px) skewX(5deg); clip-path: inset(45% 0 0 0); text-shadow: 3px 0 #ff0050, -3px 0 #00f2ea; }
+  94% { transform: translate(1px, 0); clip-path: none; text-shadow: -1px 0 #00f2ea, 1px 0 #ff0050; }
+}
+
+@keyframes mention-vignette {
+  0%, 100% { opacity: 0; }
+  40%      { opacity: 1; }
+}
+
+[class*="mentioned_"] [class*="username_"] {
+  display: inline-block;
+  animation: mention-glitch calc(3.2s / var(--spd, 1)) steps(1, end) infinite;
+}
+
+#app-mount::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    inset 0 0 120px 24px rgba(255, 0, 51, 0.55),
+    inset 0 0 280px 40px rgba(120, 0, 20, 0.45);
+}
+
+#app-mount:has([class*="mentioned_"])::after {
+  animation: mention-vignette calc(1.6s / var(--spd, 1)) ease-in-out 3 both;
+}
+
+@container style(--fx-mention: 0) {
+  [class*="mentioned_"] [class*="username_"] {
+    animation: none;
+  }
+  #app-mount::after {
+    display: none;
+  }
+}
+
+/* ============================================================
+   ROLE COLOURS — NEON GLOW DERIVED FROM EACH ROLE'S OWN COLOUR
+   text-shadow's default colour is currentColor, so the glow
+   follows whatever colour Discord sets inline.
+   ============================================================ */
+[class*="username_"]:is([style^="color:"], [style*="; color:"]),
+[class*="roleName_"]:is([style^="color:"], [style*="; color:"]),
+[class*="members_"] :is([style^="color:"], [style*="; color:"]) {
+  text-shadow:
+    0 0 4px color-mix(in srgb, currentColor var(--role-glow, 70%), transparent),
+    0 0 12px color-mix(in srgb, currentColor calc(var(--role-glow, 70%) * 0.6), transparent);
+  transition: text-shadow 0.2s ease;
+}
+
+[class*="username_"]:is([style^="color:"], [style*="; color:"]):hover,
+[class*="roleName_"]:is([style^="color:"], [style*="; color:"]):hover,
+[class*="members_"] :is([style^="color:"], [style*="; color:"]):hover {
+  text-shadow:
+    0 0 6px currentColor,
+    0 0 16px color-mix(in srgb, currentColor 80%, transparent),
+    0 0 30px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* ============================================================
+   VOICE — CURSED-ENERGY SPEAKING RING
+   ============================================================ */
+@keyframes cursed-ring {
+  0% {
+    box-shadow:
+      0 0 0 2px var(--blood-neon),
+      0 0 0 2px rgba(255, 0, 51, 0.75),
+      0 0 8px 1px rgba(255, 0, 51, 0.6);
+  }
+  100% {
+    box-shadow:
+      0 0 0 2px var(--blood-neon),
+      0 0 0 11px rgba(255, 0, 51, 0),
+      0 0 16px 5px rgba(255, 0, 51, 0);
+  }
+}
+
+[class*="avatarSpeaking_"] {
+  animation: cursed-ring calc(1.2s / var(--spd, 1)) ease-out infinite;
+}
+
+/* ============================================================
+   STATUS — STREAMING USES THE TWITCH PURPLE (same token as links)
+   ============================================================ */
+rect[fill="#593695"],
+rect[fill="#9146ff" i] {
+  fill: var(--streaming-color) !important;
+  filter: drop-shadow(0 0 3px var(--streaming-color));
+}
+
+/* ============================================================
+   QUALITY OF LIFE — SHRINE BREATHING TOGGLE
+   ============================================================ */
+@container style(--fx-breathe: 0) {
+  [class*="bg_"] {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   COMPACT MODE — no message animations, no cleave sweeps
+   ============================================================ */
+@container style(--compact-mode: 1) {
+  [class*="messageListItem_"],
+  [class*="message_"] {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [class*="containerDefault_"] [class*="link_"] {
+    transition: none !important;
+  }
+
+  [class*="containerDefault_"] [class*="link_"]:hover::after {
+    content: none !important;
+    animation: none !important;
+  }
+
+  [class*="modeUnreadImportant_"] [class*="name_"],
+  [class*="modeUnread_"] [class*="name_"] {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   LIGHT-READING CODE BLOCKS (optional, high contrast)
+   ============================================================ */
+@container style(--code-light: 1) {
+  [class*="markup_"] pre code,
+  pre code.hljs {
+    background: #fbf7f5 !important;
+    color: #1b0b10 !important;
+    border: 1px solid rgba(120, 0, 22, 0.55) !important;
+    text-shadow: none !important;
+  }
+
+  pre code .hljs-keyword,
+  pre code .hljs-selector-tag,
+  pre code .hljs-literal,
+  pre code .hljs-doctag { color: #a8001f !important; font-weight: 700; }
+
+  pre code .hljs-string,
+  pre code .hljs-regexp,
+  pre code .hljs-addition { color: #0a6b3a !important; }
+
+  pre code .hljs-number,
+  pre code .hljs-symbol,
+  pre code .hljs-bullet { color: #7a3b00 !important; }
+
+  pre code .hljs-comment,
+  pre code .hljs-quote { color: #5f4f53 !important; font-style: italic; }
+
+  pre code .hljs-title,
+  pre code .hljs-section,
+  pre code .hljs-function { color: #5a1aa8 !important; }
+
+  pre code .hljs-built_in,
+  pre code .hljs-type,
+  pre code .hljs-class { color: #005f87 !important; }
+
+  pre code .hljs-attr,
+  pre code .hljs-attribute,
+  pre code .hljs-variable,
+  pre code .hljs-template-variable { color: #8a4b00 !important; }
+
+  pre code .hljs-deletion { color: #a8001f !important; background: rgba(255, 0, 51, 0.12) !important; }
+}
+
+/* ============================================================
+   NARROW WINDOWS — members list collapses with a cleave
+   (media queries cannot read @var values, so the breakpoint is fixed;
+   edit 960px below to taste)
+   ============================================================ */
+@keyframes members-cleave {
+  0% {
+    width: 240px;
+    min-width: 240px;
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    filter: none;
+  }
+  40% {
+    opacity: 1;
+    clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%);
+    filter: drop-shadow(0 0 8px rgba(255, 0, 51, 0.9));
+  }
+  100% {
+    width: 0;
+    min-width: 0;
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    filter: none;
+  }
+}
+
+@media (max-width: 960px) {
+  [class*="membersWrap_"][class],
+  [class*="members_"][class] {
+    width: 0;
+    min-width: 0;
+    flex-basis: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-left-width: 0;
+    animation: members-cleave calc(0.55s / var(--spd, 1)) cubic-bezier(0.7, 0, 0.2, 1) both;
   }
 }
